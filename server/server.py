@@ -111,7 +111,6 @@ def processar_comando(dados, addr):
         texto_final = " || ".join(linhas_resposta)
         return f"SUCESSO|{texto_final}"
 
-    # --- NOVAS LÓGICAS DO ADMINISTRADOR ---
     elif comando == 'CADASTRAR':
         if len(partes) != 5:
             return "ERRO|Formato invalido."

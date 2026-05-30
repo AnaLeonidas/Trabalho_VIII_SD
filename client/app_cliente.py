@@ -3,7 +3,6 @@ import os
 from cryptography.fernet import Fernet
 
 def carregar_chave():
-    # Tenta ler o arquivo chave.key da pasta raiz (onde você roda o comando)
     try:
         return open("chave.key", "rb").read()
     except FileNotFoundError:
@@ -16,7 +15,6 @@ def main():
     print("    SISTEMA DE COMUNICAÇÃO SEGURA")
     print("=======================================")
     
-    # 1. Escolher onde conectar
     ip_servidor = input("Digite o IP do servidor (ou aperte Enter para localhost): ")
     if ip_servidor.strip() == "":
         ip_servidor = "127.0.0.1"
@@ -28,7 +26,6 @@ def main():
         print(f"[ERRO] Não foi possível conectar ao servidor no IP {ip_servidor}.\nDetalhes: {e}")
         return
 
-    # 2. Área de Login
     print("\n--- AUTENTICAÇÃO ---")
     username = input("Usuário: ")
     senha = input("Senha: ")
@@ -44,7 +41,6 @@ def main():
     token = resposta_login.split("|")[1]
     print(f"\n[SUCESSO] Login aprovado! Token de sessão gerado.\n")
 
-    # Carrega a chave de criptografia após o login
     chave = carregar_chave()
     if not chave:
         cliente.close()
@@ -52,7 +48,6 @@ def main():
         
     fernet = Fernet(chave)
 
-    # 3. Menu Interativo
     while True:
         print("\n=== MENU PRINCIPAL ===")
         print("1. Enviar uma Mensagem")
@@ -65,7 +60,6 @@ def main():
             destinatario = input("\nPara quem você quer enviar? (username): ")
             mensagem = input("Digite sua mensagem: ")
             
-            # Criptografa a mensagem antes de enviar
             msg_cifrada = fernet.encrypt(mensagem.encode('utf-8')).decode('utf-8')
             print(f"\n[SISTEMA] Mensagem criptografada gerada: {msg_cifrada[:30]}...")
             
