@@ -15,7 +15,7 @@ def main():
     print("    SISTEMA DE COMUNICAÇÃO SEGURA")
     print("=======================================")
     
-    ip_servidor = input("Digite o IP do servidor (ou aperte Enter para localhost): ")
+    ip_servidor = input("Digite o IP do servidor: ")
     if ip_servidor.strip() == "":
         ip_servidor = "127.0.0.1"
         
