@@ -6,7 +6,7 @@ def carregar_chave():
     try:
         return open("chave.key", "rb").read()
     except FileNotFoundError:
-        print("\n[ERRO FATAL] Arquivo 'chave.key' não encontrado!")
+        print("\n[ERRO] Arquivo 'chave.key' não encontrado!")
         print("Você precisa do arquivo de chave para rodar o cliente.\n")
         return None
 
